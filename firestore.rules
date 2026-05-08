@@ -1,0 +1,83 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Helper functions ──────────────────────────────────────────────────
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isMember(spaceId) {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/spaces/$(spaceId)/members/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/spaces/$(spaceId)/members/$(request.auth.uid)).data.status == 'active';
+    }
+
+    function isAdmin(spaceId) {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/spaces/$(spaceId)/members/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/spaces/$(spaceId)/members/$(request.auth.uid)).data.role in ['host', 'admin'] &&
+        get(/databases/$(database)/documents/spaces/$(spaceId)/members/$(request.auth.uid)).data.status == 'active';
+    }
+
+    function isHost(spaceId) {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/spaces/$(spaceId)/members/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/spaces/$(spaceId)/members/$(request.auth.uid)).data.role == 'host' &&
+        get(/databases/$(database)/documents/spaces/$(spaceId)/members/$(request.auth.uid)).data.status == 'active';
+    }
+
+    // ── Users ─────────────────────────────────────────────────────────────
+
+    match /users/{uid} {
+      allow read: if isSignedIn();
+      allow create: if isOwner(uid);
+      allow update: if isOwner(uid);
+      allow delete: if false;
+    }
+
+    // ── Spaces ────────────────────────────────────────────────────────────
+
+    match /spaces/{spaceId} {
+      allow read: if isMember(spaceId);
+      allow create: if isSignedIn();
+      allow update: if isAdmin(spaceId);
+      allow delete: if isHost(spaceId);
+
+      // Members sub-collection
+      match /members/{userId} {
+        allow read: if isMember(spaceId);
+        // Host/admin can write member docs; a user can write their own (join)
+        allow create: if isSignedIn() && (
+          request.auth.uid == userId ||
+          isAdmin(spaceId)
+        );
+        allow update: if isAdmin(spaceId);
+        allow delete: if isAdmin(spaceId) || isOwner(userId);
+      }
+
+      // Photos sub-collection
+      match /photos/{photoId} {
+        allow read: if isMember(spaceId);
+        allow create: if isMember(spaceId);
+        allow update: if isAdmin(spaceId) ||
+          (isMember(spaceId) && resource.data.uploadedBy == request.auth.uid &&
+           request.resource.data.diff(resource.data).affectedKeys().hasOnly(['caption']));
+        allow delete: if isAdmin(spaceId) ||
+          (isMember(spaceId) && resource.data.uploadedBy == request.auth.uid);
+
+        // Reactions sub-collection
+        match /reactions/{reactionUserId} {
+          allow read: if isMember(spaceId);
+          allow write: if isMember(spaceId) && request.auth.uid == reactionUserId;
+          allow delete: if isMember(spaceId) && request.auth.uid == reactionUserId;
+        }
+      }
+    }
+  }
+}

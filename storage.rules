@@ -1,0 +1,36 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isImageFile() {
+      return request.resource.contentType.matches('image/.*');
+    }
+
+    function isUnder10MB() {
+      return request.resource.size < 10 * 1024 * 1024;
+    }
+
+    // Cover images — any signed-in user can upload (host uploads on create)
+    match /cover_images/{imageFile} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isImageFile() && isUnder10MB();
+    }
+
+    // Space photos — any signed-in user can read/upload within limits
+    match /space_photos/{spaceId}/{photoFile} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isImageFile() && isUnder10MB();
+    }
+
+    // Profile photos
+    match /profile_photos/{userId}/{photoFile} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.uid == userId
+                   && isImageFile() && isUnder10MB();
+    }
+  }
+}

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- ── App identity ──────────────────────────────────────────────── -->
+  <key>CFBundleDisplayName</key>
+  <string>SnapSpace</string>
+  <key>CFBundleIdentifier</key>
+  <string>com.snapspace.app</string>
+  <key>CFBundleName</key>
+  <string>snapspace</string>
+  <key>CFBundleVersion</key>
+  <string>$(FLUTTER_BUILD_NUMBER)</string>
+  <key>CFBundleShortVersionString</key>
+  <string>$(FLUTTER_BUILD_NAME)</string>
+  <key>CFBundlePackageType</key>
+  <string>APPL</string>
+  <key>CFBundleSignature</key>
+  <string>????</string>
+  <key>CFBundleExecutable</key>
+  <string>$(EXECUTABLE_NAME)</string>
+  <key>CFBundleInfoDictionaryVersion</key>
+  <string>6.0</string>
+
+  <!-- ── Minimum iOS ───────────────────────────────────────────────── -->
+  <key>MinimumOSVersion</key>
+  <string>13.0</string>
+
+  <!-- ── Orientation ──────────────────────────────────────────────── -->
+  <key>UISupportedInterfaceOrientations</key>
+  <array>
+    <string>UIInterfaceOrientationPortrait</string>
+  </array>
+  <key>UISupportedInterfaceOrientations~ipad</key>
+  <array>
+    <string>UIInterfaceOrientationPortrait</string>
+    <string>UIInterfaceOrientationPortraitUpsideDown</string>
+    <string>UIInterfaceOrientationLandscapeLeft</string>
+    <string>UIInterfaceOrientationLandscapeRight</string>
+  </array>
+
+  <!-- ── Status bar ───────────────────────────────────────────────── -->
+  <key>UIStatusBarHidden</key>
+  <false/>
+  <key>UIViewControllerBasedStatusBarAppearance</key>
+  <false/>
+
+  <!-- ── Flutter ───────────────────────────────────────────────────── -->
+  <key>io.flutter.embedded_views_preview</key>
+  <true/>
+
+  <!-- ── Permissions ──────────────────────────────────────────────── -->
+  <key>NSCameraUsageDescription</key>
+  <string>SnapSpace needs camera access to take photos for your spaces.</string>
+
+  <key>NSPhotoLibraryUsageDescription</key>
+  <string>SnapSpace needs photo library access to upload photos to your spaces.</string>
+
+  <key>NSPhotoLibraryAddUsageDescription</key>
+  <string>SnapSpace needs permission to save photos to your library.</string>
+
+  <key>NSMicrophoneUsageDescription</key>
+  <string>SnapSpace needs microphone access for video capture.</string>
+
+  <!-- ── Deep links: snapspace://join/XXXXXX ───────────────────────── -->
+  <key>CFBundleURLTypes</key>
+  <array>
+    <dict>
+      <key>CFBundleTypeRole</key>
+      <string>Editor</string>
+      <key>CFBundleURLName</key>
+      <string>com.snapspace.app</string>
+      <key>CFBundleURLSchemes</key>
+      <array>
+        <string>snapspace</string>
+      </array>
+    </dict>
+  </array>
+
+  <!-- ── Associated Domains (Universal Links) ─────────────────────── -->
+  <!-- Enable in Xcode: Signing & Capabilities → Associated Domains    -->
+  <!-- Then add: applinks:snapspace.app                                 -->
+
+  <!-- ── App Transport Security ───────────────────────────────────── -->
+  <key>NSAppTransportSecurity</key>
+  <dict>
+    <key>NSAllowsArbitraryLoads</key>
+    <false/>
+  </dict>
+
+  <!-- ── Background modes (for upload continuation) ───────────────── -->
+  <key>UIBackgroundModes</key>
+  <array>
+    <string>fetch</string>
+  </array>
+</dict>
+</plist>

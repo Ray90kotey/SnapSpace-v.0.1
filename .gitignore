@@ -1,0 +1,100 @@
+# Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+.fvm/
+
+# Android
+*.iml
+.gradle
+/android/local.properties
+/android/.gradle/
+/android/captures/
+/android/gradlew
+/android/gradlew.bat
+/android/key.properties
+*.jks
+*.keystore
+
+# iOS/XCode
+*.mode1v3
+*.mode2v3
+*.moved-aside
+*.pbxuser
+*.perspectivev3
+**/*sync/
+.sconsign.dblite
+.tags*
+**/.vagrant/
+**/DerivedData/
+Icon?
+**/Pods/
+**/.symlinks/
+profile
+xcuserdata
+**/.generated/
+Flutter/App.framework
+Flutter/Flutter.framework
+Flutter/Flutter.podspec
+Flutter/Generated.xcconfig
+Flutter/ephemeral/
+Flutter/app.flx
+Flutter/app.zip
+Flutter/flutter_assets/
+Flutter/flutter_export_environment.sh
+ServiceDefinitions.json
+Runner/GeneratedPluginRegistrant.*
+
+# Web
+/web/*.js
+/web/*.js.map
+/web/*.part.js
+
+# Coverage
+coverage/
+
+# Misc
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+migrate_working_dir/
+*.swp
+.metadata
+
+# ──────────────────────────────────────────────────────────────
+# SECURITY: Never commit real credentials or API keys
+# ──────────────────────────────────────────────────────────────
+
+# Environment files with secrets
+*.env
+.env.*
+lib/secrets.dart
+
+# Firebase config files with real credentials (use placeholders in repo)
+# Uncomment these if you want to track placeholders and replace manually:
+# android/app/google-services.json
+# ios/Runner/GoogleService-Info.plist
+
+# RevenueCat keys (already in revenuecat_service.dart, but if you extract to env):
+.revenuecat_keys
+
+# Signing keys
+*.p12
+*.mobileprovision
+*.cer
+android/app/release-keystore.jks
+
+# Firebase service account keys
+*-firebase-adminsdk-*.json
+
+# IntelliJ
+*.iml
+*.ipr
+*.iws
+.idea/

@@ -1,0 +1,83 @@
+{
+  "project_info": {
+    "project_number": "76405363582",
+    "firebase_url": "https://snapspace-5aeec-default-rtdb.firebaseio.com",
+    "project_id": "snapspace-5aeec",
+    "storage_bucket": "snapspace-5aeec.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:76405363582:android:9cb82a65c92bc6217a592f",
+        "android_client_info": {
+          "package_name": "com.example.snapspace"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "76405363582-7csnmtu9ctcqami8s07lqu7mjilnrokm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBd9nhdScz4UfaFjGsAsIplRTFjre-3lps"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "76405363582-7csnmtu9ctcqami8s07lqu7mjilnrokm.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "76405363582-ejngr8j3n90d9fj3kino08ua3sedni52.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.snapspace"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:76405363582:android:58179e9f7410eb3e7a592f",
+        "android_client_info": {
+          "package_name": "com.snapspace.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "76405363582-7csnmtu9ctcqami8s07lqu7mjilnrokm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBd9nhdScz4UfaFjGsAsIplRTFjre-3lps"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "76405363582-7csnmtu9ctcqami8s07lqu7mjilnrokm.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "76405363582-ejngr8j3n90d9fj3kino08ua3sedni52.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.snapspace"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
